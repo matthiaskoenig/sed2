@@ -3,7 +3,14 @@
 import pytest
 from pydantic import BaseModel, ValidationError
 
-from sed2.core import Reference, SId
+from sed2.core import (
+    DataRead,
+    ExplicitODESimulation,
+    ModelImport,
+    Reference,
+    Report,
+    SId,
+)
 
 
 class ModelWithSId(BaseModel):
@@ -183,3 +190,13 @@ def test_ref_hash_only():
 def test_ref_dot():
     """Test that the dotted port form is not matched by the Reference constraint."""
     invalid_ref("#model.output")
+
+
+@pytest.mark.parametrize("kind", [ModelImport, ExplicitODESimulation, Report, DataRead])
+def test_task_discriminator_is_fixed(kind):
+    """Editing a task must preserve the discriminator used to read its type."""
+    task = kind(id="first")
+    task.id = "second"
+    with pytest.raises(ValidationError, match="frozen"):
+        task.type = "other"
+    assert kind.model_validate_json(task.model_dump_json()).id == "second"

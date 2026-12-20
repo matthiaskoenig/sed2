@@ -167,7 +167,7 @@ class Task(SEDBase):
     """
 
     id: SId
-    type: str
+    type: str = Field(frozen=True)
     kisaoID: KisaoId | None = None
     altDefinition: AltDefinition | None = None
     taskParameters: dict[str, TaskParameter] | None = None
@@ -182,7 +182,9 @@ class ODESimulation(Task):
 class ExplicitODESimulation(ODESimulation):
     """ODE simulation with fully explicit solver settings."""
 
-    type: Literal["explicitODESimulation"] = "explicitODESimulation"
+    type: Literal["explicitODESimulation"] = Field(
+        default="explicitODESimulation", frozen=True
+    )
 
 
 class ModelImport(Task):
@@ -192,19 +194,19 @@ class ModelImport(Task):
     identifying the model format, e.g. 'urn:sedml:language:sbml').
     """
 
-    type: Literal["modelImport"] = "modelImport"
+    type: Literal["modelImport"] = Field(default="modelImport", frozen=True)
 
 
 class Report(Task):
     """Task that writes selected simulation data to an output destination."""
 
-    type: Literal["report"] = "report"
+    type: Literal["report"] = Field(default="report", frozen=True)
 
 
 class DataRead(Task):
     """Task that reads tabular data from a file into a DataFrame."""
 
-    type: Literal["dataRead"] = "dataRead"
+    type: Literal["dataRead"] = Field(default="dataRead", frozen=True)
 
 
 AnyTask = Annotated[
