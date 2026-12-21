@@ -37,7 +37,7 @@ keywords = [
 dependencies = [
 	"pydantic>=2.13.4",
 	"rich>=15.0.0",
-	"sbmlutils>=0.28.0",
+	"sbmlutils>=0.30.1",
 ]
 
 [project.optional-dependencies]
